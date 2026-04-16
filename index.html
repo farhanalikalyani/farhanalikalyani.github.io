@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Farhan Ali Portfolio</title>
+
+  <!-- GOOGLE FONT -->
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+
+  <style>
+    /* BASE STYLES */
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Roboto', sans-serif; background: #f0f4f8; color: #333; line-height: 1.6; }
+    h1, h2, h3, h4 { color: #0d6efd; }
+    a { text-decoration: none; }
+    ul { list-style: none; padding-left: 0; }
+
+    /* HEADER & NAVIGATION */
+    header {
+      background: linear-gradient(135deg, #0d6efd, #6610f2);
+      color: white;
+      padding: 25px 20px;
+      text-align: center;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+    nav a {
+      margin: 0 15px;
+      color: white;
+      font-weight: 500;
+      transition: 0.3s;
+      cursor: pointer;
+    }
+    nav a:hover { color: #ffd700; }
+
+    /* SECTIONS */
+    section {
+      max-width: 900px;
+      margin: 40px auto;
+      padding: 25px 20px;
+      background: white;
+      border-radius: 12px;
+      box-shadow: 0 6px 15px rgba(0,0,0,0.08);
+      display: none;
+      opacity: 0;
+      transform: translateY(20px);
+      transition: all 0.5s ease;
+    }
+    section.active { display: block; opacity: 1; transform: translateY(0); }
+
+    /* PROFILE */
+    .profile-pic { width: 180px; border-radius: 50%; display: block; margin: 20px auto; border: 4px solid #0d6efd; }
+
+    /* PROJECTS */
+    .project {
+      margin-bottom: 25px;
+      overflow: hidden;
+      border-radius: 12px;
+      transition: transform 0.3s, box-shadow 0.3s;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+    }
+    .project img { width: 100%; border-radius: 12px; }
+    .project:hover { transform: translateY(-5px); box-shadow: 0 8px 20px rgba(0,0,0,0.15); }
+
+    /* BUTTONS */
+    button {
+      padding: 12px 25px;
+      background: #0d6efd;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 500;
+      transition: 0.3s;
+    }
+    button:hover { background: #6610f2; }
+
+    .contact-button {
+      display: inline-block;
+      margin-top: 15px;
+      padding: 12px 22px;
+      background: #25d366;
+      color: white;
+      border-radius: 8px;
+      font-weight: 600;
+      border: none;
+      cursor: pointer;
+      transition: background 0.3s;
+      text-decoration: none;
+    }
+    .contact-button:hover { background: #1ebe5d; }
+
+    /* FORM */
+    input, textarea {
+      width: 100%;
+      padding: 12px;
+      margin: 8px 0 16px 0;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      transition: 0.3s;
+    }
+    input:focus, textarea:focus { border-color: #0d6efd; outline: none; }
+
+    /* CAREER GOALS CARDS */
+    .cards-container {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      justify-content: center;
+      margin-top: 20px;
+    }
+    .goal-card {
+      background: #f0f4f8;
+      padding: 20px;
+      border-radius: 12px;
+      width: 250px;
+      box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+    .goal-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 12px 25px rgba(0,0,0,0.15);
+    }
+    .goal-card h3 { text-align: center; margin-bottom: 15px; }
+    .goal-card ul li { margin-bottom: 10px; font-weight: 500; }
+
+    /* SKILLS BARS */
+    .skills-container {
+      max-width: 700px;
+      margin: 20px auto;
+    }
+    .skill { margin-bottom: 20px; }
+    .skill h4 { margin-bottom: 8px; }
+    .skill-bar {
+      background: #e0e0e0;
+      border-radius: 8px;
+      overflow: hidden;
+      height: 20px;
+    }
+    .skill-progress {
+      height: 100%;
+      background: #0d6efd;
+      border-radius: 8px;
+      width: 0;
+      transition: width 1s ease-in-out;
+    }
+
+    /* FADE-IN ANIMATION FOR TEXT */
+    .fade-in {
+      opacity: 0;
+      transform: translateY(20px);
+      animation: fadeInUp 1s forwards;
+    }
+    @keyframes fadeInUp {
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .fade-in-delay-1 { animation-delay: 0.2s; }
+    .fade-in-delay-2 { animation-delay: 0.4s; }
+    .fade-in-delay-3 { animation-delay: 0.6s; }
+    .fade-in-delay-4 { animation-delay: 0.8s; }
+    .fade-in-delay-5 { animation-delay: 1s; }
+
+    /* FOOTER */
+    footer {
+      text-align: center;
+      padding: 20px;
+      background: #0d6efd;
+      color: white;
+      margin-top: 40px;
+    }
+    footer a { color: white; margin: 0 10px; transition: 0.3s; }
+    footer a:hover { color: #ffd700; }
+
+    /* RESPONSIVE */
+    @media (max-width: 600px) {
+      nav a { display: block; margin: 8px 0; }
+      section { margin: 20px 10px; padding: 20px; }
+      .cards-container { flex-direction: column; align-items: center; }
+      .goal-card { width: 90%; }
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <h1>Farhan Ali | Digital Academy</h1>
+  <nav>
+    <a onclick="showPage('home')">Home</a>
+    <a onclick="showPage('profile')">Profile</a>
+    <a onclick="showPage('academy')">Academy</a>
+    <a onclick="showPage('projects')">Projects</a>
+    <a onclick="showPage('skills')">Skills</a>
+    <a onclick="showPage('contact')">Contact</a>
+  </nav>
+</header>
+
+<!-- HOME -->
+<section id="home" class="active">
+  <h2 class="fade-in fade-in-delay-1">Welcome to My Digital Academy</h2>
+  <p class="fade-in fade-in-delay-2">
+    I am Farhan Ali, a C++ programmer and aspiring web developer. I build learning resources, code projects, and student-focused solutions that help others understand programming fundamentals.
+  </p>
+</section>
+
+<!-- PERSONAL PROFILE -->
+<section id="profile">
+  <h2 class="fade-in fade-in-delay-1">Personal Profile</h2>
+  <img src="images/profile.jpeg" class="profile-pic fade-in fade-in-delay-2">
+  <p class="fade-in fade-in-delay-3"><strong>Name:</strong> Farhan Ali</p>
+  <p class="fade-in fade-in-delay-4"><strong>Education:</strong> BS Computer Science</p>
+  <p class="fade-in fade-in-delay-5"><strong>About Me:</strong> I enjoy solving programming problems, creating interactive projects, and helping students learn coding through clear examples.</p>
+</section>
+
+<!-- ACADEMY -->
+<section id="academy">
+  <h2 class="fade-in fade-in-delay-1">Digital Academy</h2>
+  <p class="fade-in fade-in-delay-2">
+    My academy helps students learn programming fundamentals, C++, and web development through easy-to-follow lessons and hands-on projects.
+  </p>
+  <div class="cards-container">
+    <div class="goal-card fade-in fade-in-delay-3">
+      <h3>What I Teach</h3>
+      <ul>
+        <li>Programming fundamentals</li>
+        <li>C++ basics and advanced concepts</li>
+        <li>Web design and website creation</li>
+      </ul>
+    </div>
+    <div class="goal-card fade-in fade-in-delay-4">
+      <h3>Student Outcomes</h3>
+      <ul>
+        <li>Build real programming projects</li>
+        <li>Improve logical thinking</li>
+        <li>Prepare for exams and competitions</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <h2 class="fade-in fade-in-delay-1">Projects</h2>
+  <div class="project fade-in fade-in-delay-2">
+    <h3>Tumble Pop Game</h3>
+    <p>This game uses programming fundamentals and interactive design to create a fun user experience. It demonstrates how I build logic, animation, and gameplay mechanics.</p>
+  </div>
+  <div class="project fade-in fade-in-delay-3">
+    <h3>Digital Academy Website</h3>
+    <p>A clean website built to promote teaching services, courses, and programming tutorials. It shows my ability to organize content, design layouts, and present information clearly.</p>
+  </div>
+  <div class="project fade-in fade-in-delay-4">
+    <h3>C++ Problem Solving</h3>
+    <p>A collection of C++ programs that solve bitwise, logic, and control problems. This includes authentication checkers, sensor validators, and other algorithm-based applications.</p>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <h2 class="fade-in fade-in-delay-1">Skills</h2>
+  <div class="skills-container">
+    <div class="skill fade-in fade-in-delay-2">
+      <h4>C++</h4>
+      <div class="skill-bar">
+        <div class="skill-progress" data-width="80%"></div>
+      </div>
+    </div>
+    <div class="skill fade-in fade-in-delay-3">
+      <h4>Web Development</h4>
+      <div class="skill-bar">
+        <div class="skill-progress" data-width="65%"></div>
+      </div>
+    </div>
+    <div class="skill fade-in fade-in-delay-4">
+      <h4>Data Science</h4>
+      <div class="skill-bar">
+        <div class="skill-progress" data-width="40%"></div>
+      </div>
+    </div>
+    <div class="skill fade-in fade-in-delay-5">
+      <h4>Programming Fundamentals</h4>
+      <div class="skill-bar">
+        <div class="skill-progress" data-width="85%"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <h2 class="fade-in fade-in-delay-1">Contact</h2>
+  <p class="fade-in fade-in-delay-2">Enter your information below and the form will send it directly to my email. This works without opening your own email app.</p>
+  <form id="contactForm" action="https://formsubmit.co/farhanalikalyani@gmail.com" method="POST" class="fade-in fade-in-delay-2">
+    <input type="hidden" name="_subject" value="New message from your portfolio site">
+    <input type="hidden" name="_template" value="table">
+    <input type="hidden" name="_captcha" value="false">
+    <label>Name:</label>
+    <input type="text" name="name" placeholder="Your Name" required>
+    <label>Email:</label>
+    <input type="email" name="email" placeholder="Your Email" required>
+    <label>Subject:</label>
+    <input type="text" name="subject" placeholder="Subject" required>
+    <label>Message:</label>
+    <textarea name="message" placeholder="Write your message here" required minlength="10"></textarea>
+    <button type="submit">Send Message</button>
+  </form>
+  <p id="contactStatus" class="fade-in fade-in-delay-3" style="display:none; margin-top:12px; text-align:center;"></p>
+  <div class="contact-details fade-in fade-in-delay-3" style="margin-top:20px; text-align:center;">
+    <h3>Reach Me</h3>
+      <p>Email: <a href="mailto:farhanalikalyani@gmail.com">farhanalikalyani@gmail.com</a></p>
+    <p>WhatsApp: <a class="contact-button" href="https://wa.me/923477001450" target="_blank">Message on WhatsApp</a></p>
+    <p>GitHub: <a href="https://github.com/farhanalikalyani" target="_blank">farhanalikalyani</a></p>
+    <p>LinkedIn: <a href="https://www.linkedin.com/in/farhan-ali-8853ab392/" target="_blank">farhan-ali</a></p>
+    <p>Facebook: <a href="https://www.facebook.com/profile.php?id=61571792413578" target="_blank">Profile</a></p>
+    <p>TikTok: <a href="https://www.tiktok.com/@user117555810" target="_blank">@user117555810</a></p>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>Connect with me:</p>
+  <a href="https://github.com/farhanalikalyani" target="_blank">GitHub</a> |
+  <a href="https://www.linkedin.com/in/farhan-ali-8853ab392/" target="_blank">LinkedIn</a> |
+  <a href="https://www.facebook.com/profile.php?id=61571792413578" target="_blank">Facebook</a> |
+  <a href="https://www.tiktok.com/@user117555810" target="_blank">TikTok</a>
+</footer>
+
+<script>
+  function showPage(pageId) {
+    document.querySelectorAll("section").forEach(sec => sec.classList.remove("active"));
+    document.getElementById(pageId).classList.add("active");
+    if(pageId === 'skills') {
+      document.querySelectorAll('.skill-progress').forEach(bar => {
+        bar.style.width = bar.getAttribute('data-width');
+      });
+    }
+  }
+
+  const contactForm = document.getElementById('contactForm');
+  const contactStatus = document.getElementById('contactStatus');
+
+  contactForm.addEventListener('submit', async function(event) {
+    event.preventDefault();
+    contactStatus.style.display = 'block';
+    contactStatus.style.color = '#0d6efd';
+    contactStatus.textContent = 'Sending your message...';
+
+    const formData = new FormData(contactForm);
+
+    try {
+      const response = await fetch(contactForm.action, {
+        method: 'POST',
+        body: formData,
+        headers: {
+          'Accept': 'application/json'
+        }
+      });
+
+      if (response.ok) {
+        contactStatus.style.color = '#28a745';
+        contactStatus.textContent = 'Message sent successfully! I will contact you soon.';
+        contactForm.reset();
+      } else {
+        contactStatus.style.color = 'red';
+        contactStatus.textContent = 'Unable to send message now. Please try again in a few minutes.';
+      }
+    } catch (error) {
+      contactStatus.style.color = 'red';
+      contactStatus.textContent = 'Error sending message. Please refresh the page and try again.';
+    }
+  });
+</script>
+
+</body>
+</html>
